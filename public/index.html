@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar">
+        <div>
+          <h1>Expense Tracker</h1>
+          <p>Track, filter, edit, and summarize monthly spending.</p>
+        </div>
+      </section>
+
+      <section class="dashboard">
+        <article class="panel stat">
+          <span>Total Spent This Month</span>
+          <strong id="totalSpent">$0.00</strong>
+        </article>
+        <article class="panel breakdown">
+          <h2>Spending Breakdown</h2>
+          <div id="categoryBreakdown" class="breakdown-list"></div>
+        </article>
+      </section>
+
+      <section class="layout">
+        <form id="expenseForm" class="panel">
+          <h2 id="formTitle">Add expense</h2>
+          <input type="hidden" id="expenseId">
+          <label>
+            Title
+            <input id="title" maxlength="160" required placeholder="Coffee at Starbucks">
+          </label>
+          <label>
+            Amount
+            <input id="amount" type="number" min="0.01" step="0.01" required placeholder="24.50">
+          </label>
+          <label>
+            Category
+            <select id="category" required></select>
+          </label>
+          <label>
+            Date
+            <input id="date" type="date" required>
+          </label>
+          <label>
+            Note
+            <textarea id="note" maxlength="500" rows="4" placeholder="Optional note"></textarea>
+          </label>
+          <p id="message" class="message" role="status"></p>
+          <div class="actions">
+            <button type="submit">Save</button>
+            <button type="button" id="cancelEdit" class="secondary" hidden>Cancel</button>
+          </div>
+        </form>
+
+        <section class="panel list-panel">
+          <div class="list-heading">
+            <h2>Expenses</h2>
+          </div>
+          <div class="filters">
+            <label>
+              Search Title
+              <input id="filterTitle" placeholder="coffee">
+            </label>
+            <label>
+              Category
+              <select id="filterCategory"></select>
+            </label>
+            <label>
+              From
+              <input id="filterFrom" type="date">
+            </label>
+            <label>
+              To
+              <input id="filterTo" type="date">
+            </label>
+            <label class="check-label">
+              <input id="filterMonth" type="checkbox">
+              Current month
+            </label>
+            <label class="check-label">
+              <input id="filterYear" type="checkbox">
+              Current year
+            </label>
+            <button id="clearFilters" type="button" class="secondary">Clear Filters</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Amount</th>
+                  <th>Category</th>
+                  <th>Date</th>
+                  <th>Note</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="expenseRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
